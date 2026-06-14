@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion Request Policy — Nat20 Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --text: #1c1c1c;
+      --muted: #737373;
+      --subtle: #a3a3a3;
+      --border: #e8e6e0;
+      --border-strong: #d1cec6;
+      --dark: #111111;
+      --accent: #c0392b;
+      --accent-light: #fdf2f1;
+      --link: #1d4ed8;
+      --max-width: 760px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Top accent bar ── */
+    .top-bar {
+      height: 3px;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background-color: var(--dark);
+      color: #fff;
+      padding: 0 1.5rem;
+    }
+
+    .site-header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3.5rem 0 3rem;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .site-header h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .header-meta {
+      font-size: 0.8125rem;
+      color: #6b7280;
+      font-weight: 400;
+    }
+
+    /* ── Main content ── */
+    .page-wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── Table of Contents ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+    }
+
+    .toc-title {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.15rem 2rem;
+    }
+
+    .toc-list li a {
+      font-size: 0.875rem;
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      padding: 0.15rem 0;
+      transition: color 0.15s;
+    }
+
+    .toc-list li a:hover {
+      color: var(--accent);
+    }
+
+    .toc-list li a .toc-num {
+      font-size: 0.6875rem;
+      color: var(--subtle);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Sections ── */
+    .content-section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-num {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--subtle);
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    h2 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      list-style: none;
+      margin: 0.6rem 0 0.9rem 0;
+      padding: 0;
+    }
+
+    ul li {
+      font-size: 0.9375rem;
+      color: var(--text);
+      padding: 0.25rem 0 0.25rem 1.25rem;
+      position: relative;
+    }
+
+    ul li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--subtle);
+    }
+
+    /* ── Callout ── */
+    .callout {
+      background: var(--accent-light);
+      border: 1px solid #f5c6c2;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .callout p {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .callout a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── General links ── */
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Note box ── */
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 3px solid #f59e0b;
+      padding: 0.85rem 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .note p {
+      font-size: 0.875rem;
+      color: #78350f;
+      margin-bottom: 0;
+    }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border-strong);
+      padding: 1.1rem 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-card-name {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.01em;
+    }
+
+    .contact-card p {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      line-height: 1.5;
+    }
+
+    .contact-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-card a {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--dark);
+      padding: 0 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .site-footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-footer p {
+      font-size: 0.8125rem;
+      color: #6b7280;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand .brand-dot {
+      width: 6px;
+      height: 6px;
+    }
+
+    .footer-brand span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .site-header h1 {
+        font-size: 1.625rem;
+      }
+
+      .site-header-inner {
+        padding: 2.5rem 0 2rem;
+      }
+
+      .toc-list {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-row">
+        <div class="brand-dot"></div>
+        <span class="brand-name">Nat20 Studio</span>
+      </div>
+      <h1>Data Deletion Request Policy</h1>
+      <p class="header-meta">Last Updated: 15/06/2026 &nbsp;·&nbsp; nat20studio.games@gmail.com</p>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+
+    <!-- Table of Contents -->
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">On this page</p>
+      <ul class="toc-list">
+        <li><a href="#requesting-deletion"><span class="toc-num">01</span> Requesting Deletion of Your Data</a></li>
+        <li><a href="#data-deleted"><span class="toc-num">02</span> Data That May Be Deleted</a></li>
+        <li><a href="#data-retained"><span class="toc-num">03</span> Data That May Be Retained</a></li>
+        <li><a href="#processing-time"><span class="toc-num">04</span> Processing Time</a></li>
+        <li><a href="#third-party"><span class="toc-num">05</span> Third-Party Services</a></li>
+        <li><a href="#contact"><span class="toc-num">06</span> Contact Information</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section style="padding: 2.5rem 0 2.75rem; border-bottom: 1px solid var(--border);">
+      <p>Nat20 Studio respects the privacy rights of its users and is committed to providing a transparent process for requesting the deletion of personal data associated with our games and services.</p>
+    </section>
+
+    <!-- 01 Requesting Deletion of Your Data -->
+    <section class="content-section" id="requesting-deletion">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Requesting Deletion of Your Data</h2>
+      </div>
+      <p>If you wish to request the deletion of your personal data, please contact us by email at:</p>
+      <div class="callout">
+        <p><a href="mailto:nat20studio.games@gmail.com">nat20studio.games@gmail.com</a></p>
+      </div>
+      <p style="margin-top: 1.25rem;">To help us process your request efficiently, please include:</p>
+      <ul>
+        <li>The game or service to which your request relates;</li>
+        <li>Your user ID, player ID, or any information that can reasonably identify your account (if applicable);</li>
+        <li>A clear statement that you are requesting the deletion of your personal data.</li>
+      </ul>
+      <p>We may request additional information to verify your identity and prevent unauthorized deletion requests.</p>
+    </section>
+
+    <!-- 02 Data That May Be Deleted -->
+    <section class="content-section" id="data-deleted">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Data That May Be Deleted</h2>
+      </div>
+      <p>Upon a valid request, Nat20 Studio may delete personal data associated with your use of our games and services, including, where applicable:</p>
+      <ul>
+        <li>Account information and identifiers;</li>
+        <li>Game progress and saved data linked to your account;</li>
+        <li>In-game preferences and settings;</li>
+        <li>Customer support communications;</li>
+        <li>Analytics data that can reasonably be associated with your account;</li>
+        <li>Other personal information collected through our services.</li>
+      </ul>
+      <div class="note">
+        <p>Please note that deleting your data may result in the permanent loss of access to game progress, purchases, rewards, and other account-related features that cannot be recovered.</p>
+      </div>
+    </section>
+
+    <!-- 03 Data That May Be Retained -->
+    <section class="content-section" id="data-retained">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Data That May Be Retained</h2>
+      </div>
+      <p>Certain information may be retained after a deletion request where retention is necessary to:</p>
+      <ul>
+        <li>Comply with applicable laws, regulations, or legal obligations;</li>
+        <li>Detect, prevent, or investigate fraud, abuse, security incidents, or violations of our Terms of Service;</li>
+        <li>Resolve disputes or enforce our legal rights;</li>
+        <li>Maintain records required for accounting, tax, or regulatory purposes;</li>
+        <li>Preserve anonymized or aggregated information that no longer identifies an individual user.</li>
+      </ul>
+      <p>Any retained data will be limited to what is reasonably necessary for the purposes described above.</p>
+    </section>
+
+    <!-- 04 Processing Time -->
+    <section class="content-section" id="processing-time">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Processing Time</h2>
+      </div>
+      <p>We will review and respond to data deletion requests within a reasonable period of time. The time required to complete deletion may vary depending on the complexity of the request and applicable legal requirements.</p>
+    </section>
+
+    <!-- 05 Third-Party Services -->
+    <section class="content-section" id="third-party">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>Our games and services may integrate third-party providers (such as analytics, advertising, authentication, or cloud service providers). Where applicable, we will take reasonable steps to facilitate deletion requests concerning data under our control. Certain data held by third-party providers may be subject to their own privacy policies and retention requirements.</p>
+    </section>
+
+    <!-- 06 Contact Information -->
+    <section class="content-section" id="contact" style="border-bottom: none; padding-bottom: 0;">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Contact Information</h2>
+      </div>
+      <p>For all data deletion requests or privacy-related inquiries, please contact:</p>
+      <div class="contact-card">
+        <p class="contact-card-name">Nat20 Studio</p>
+        <p>Email: <a href="mailto:nat20studio.games@gmail.com">nat20studio.games@gmail.com</a></p>
+      </div>
+      <p style="margin-top: 1.5rem;">By submitting a deletion request, you acknowledge that certain information may need to be retained where required by law or legitimate business purposes and that deletion of certain data may permanently affect your ability to access or use our services.</p>
+    </section>
+
+  </div><!-- /page-wrap -->
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <div class="brand-dot"></div>
+        <span>Nat20 Studio</span>
+      </div>
+      <p>&copy; Nat20 Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
